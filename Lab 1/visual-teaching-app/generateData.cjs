@@ -1,8 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 
+// Folder holding the lab files: node generateData.cjs [labDir]
+const LAB_DIR = path.resolve(__dirname, process.argv[2] || '../lab-source');
+
 function generateLexerData() {
-    const lexerContent = fs.readFileSync(path.join(__dirname, '../22101619/22101619.l'), 'utf8');
+    const lexerContent = fs.readFileSync(path.join(LAB_DIR, 'lexer.l'), 'utf8');
     const lines = lexerContent.split('\n');
     const data = [];
     
@@ -53,7 +56,7 @@ function generateLexerData() {
 }
 
 function generateParserData() {
-    const parserContent = fs.readFileSync(path.join(__dirname, '../22101619/22101619.y'), 'utf8');
+    const parserContent = fs.readFileSync(path.join(LAB_DIR, 'parser.y'), 'utf8');
     const lines = parserContent.split('\n');
     const data = [];
 
@@ -101,7 +104,7 @@ function generateParserData() {
 }
 
 function generateSimpleData(filename, exportName, outputFile) {
-    const content = fs.readFileSync(path.join(__dirname, '../22101619/', filename), 'utf8');
+    const content = fs.readFileSync(path.join(LAB_DIR, filename), 'utf8');
     const lines = content.split('\n');
     const data = lines.map(line => ({ line: line.replace('\r', ''), id: 'generic-default', highlight: line.trim() !== '' }));
     fs.writeFileSync(path.join(__dirname, 'src/data/', outputFile), `export const ${exportName} = ${JSON.stringify(data, null, 2)};`);
