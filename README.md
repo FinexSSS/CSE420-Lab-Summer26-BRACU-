@@ -6,6 +6,8 @@ line and animates how the parser actually works.
 
 The app is in [`Lab 1/visual-teaching-app`](Lab%201/visual-teaching-app).
 
+**Open it:** https://finexsss.github.io/CSE420-Lab-Summer26-BRACU-/ (deployed from `main` by GitHub Actions)
+
 ## What's inside
 
 | Section | What it shows |
